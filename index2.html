@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpendWise — Expense & Budget Tracker</title>
+    <link rel="stylesheet" href="style2.css" />
+</head>
+<body>
+    <div class="bg-glow glow-a"></div>
+    <div class="bg-glow glow-b"></div>
+
+    <main class="app">
+        <header class="app-header">
+            <div>
+                <span class="tag">SPENDWISE</span>
+                <h1>Expense & Budget Tracker</h1>
+            </div>
+            <div class="budget-box">
+                <label for="budgetInput">Monthly Budget</label>
+                <div class="budget-inline">
+                    <input type="number" id="budgetInput" min="0" step="100" placeholder="0" />
+                    <button type="button" id="saveBudgetBtn" class="ghost-btn">Set</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="summary-grid" aria-label="Financial summary">
+            <article class="stat-card balance">
+                <span>Net Balance</span>
+                <strong id="netBalance">0.00</strong>
+            </article>
+            <article class="stat-card income">
+                <span>Total Income</span>
+                <strong id="totalIncome">0.00</strong>
+            </article>
+            <article class="stat-card expense">
+                <span>Total Expense</span>
+                <strong id="totalExpense">0.00</strong>
+            </article>
+            <article class="stat-card budget">
+                <span>Budget Left</span>
+                <strong id="budgetLeft">Not set</strong>
+            </article>
+        </section>
+
+        <!-- Budget Progress -->
+        <section id="budgetMeterSection" class="budget-meter hidden">
+            <div class="meter-head">
+                <span id="budgetMeterText">0% of monthly budget used</span>
+                <span id="budgetMeterAmount">0 / 0</span>
+            </div>
+            <div class="meter-track">
+                <div id="budgetMeterFill" class="meter-fill"></div>
+            </div>
+        </section>
+
+        <!-- Add Transaction Form -->
+        <form id="txForm" class="tx-form">
+            <div class="form-grid">
+                <label class="field">
+                    <span>Type</span>
+                    <select id="typeInput">
+                        <option value="expense">Expense (-)</option>
+                        <option value="income">Income (+)</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span>Amount</span>
+                    <input type="number" id="amountInput" min="0.01" step="0.01" placeholder="0.00" required />
+                </label>
+
+                <label class="field">
+                    <span>Category</span>
+                    <select id="categoryInput">
+                        <option value="Food">🍔 Food</option>
+                        <option value="Transport">🚌 Transport</option>
+                        <option value="Data & Bills">📶 Data & Bills</option>
+                        <option value="Study & Gear">💻 Study & Gear</option>
+                        <option value="Shopping">🛍️ Shopping</option>
+                        <option value="Salary / Allowance">💵 Salary / Allowance</option>
+                        <option value="Other">📌 Other</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span>Date</span>
+                    <input type="date" id="dateInput" required />
+                </label>
+            </div>
+
+            <div class="note-row">
+                <input type="text"
+                       id="noteInput"
+                       placeholder="Description / note (e.g., Lunch, Extra GB, Bus fare)..."
+                       autocomplete="off" />
+                <button type="submit" class="primary-btn" id="submitBtn">+ Add Entry</button>
+                <button type="button" id="cancelEditBtn" class="ghost-btn hidden">Cancel</button>
+            </div>
+        </form>
+
+        <!-- Breakdown Chart & Category Summary -->
+        <section class="insights-card">
+            <div class="insights-head">
+                <h2>Expense Breakdown</h2>
+                <span class="hint">By Category</span>
+            </div>
+            <div class="insights-body">
+                <canvas id="categoryChart" width="220" height="220" aria-label="Expense category chart"></canvas>
+                <ul id="categoryBreakdown" class="breakdown-list"></ul>
+            </div>
+        </section>
+
+        <!-- Filters & Search -->
+        <section class="controls-bar">
+            <input type="search"
+                   id="searchInput"
+                   class="search-input"
+                   placeholder="Search by note or category..."
+                   autocomplete="off" />
+            <div class="filter-pills">
+                <button type="button" class="pill-btn active" data-type="all">All</button>
+                <button type="button" class="pill-btn" data-type="expense">Expenses</button>
+                <button type="button" class="pill-btn" data-type="income">Income</button>
+            </div>
+        </section>
+
+        <!-- Transactions List -->
+        <ul id="txList" class="tx-list"></ul>
+
+        <div id="emptyState" class="empty-state hidden">
+            <p>No entries found.</p>
+            <span>Add an income or expense above to track your money.</span>
+        </div>
+
+        <!-- Footer Actions -->
+        <footer class="app-footer">
+            <span id="entryCount" class="entry-count">0 entries</span>
+            <div class="footer-actions">
+                <button type="button" id="exportBtn" class="ghost-btn">⬇ Export JSON</button>
+                <label class="ghost-btn file-btn">
+                    ⬆ Import
+                    <input type="file" id="importInput" accept="application/json" hidden />
+                </label>
+                <button type="button" id="clearAllBtn" class="ghost-btn danger">Reset All</button>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script2.js"></script>
+</body>
+</html>
